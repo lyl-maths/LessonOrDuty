@@ -203,7 +203,7 @@
               <span id="headerIcon" class="bg-white/15 p-1.5 rounded-lg text-lg leading-none shrink-0">📚</span>
               <h1 id="headerTitle" class="text-base sm:text-xl font-bold tracking-wide leading-snug">雙向調堂及調當值 WhatsApp 訊息與便條生成器</h1>
             </div>
-            <p id="headerSubtitle" class="text-blue-100 text-xs sm:text-sm mt-1">支援手機 / 平板 / 電腦 · 內置 2026–2027 校曆 · 可自訂字體大小</p>
+            <p id="headerSubtitle" class="text-blue-100 text-xs sm:text-sm mt-1">支援手機 / 平板 / 電腦 · 內置 2026–2027 校曆 · 一按加入 Google 日曆</p>
           </div>
 
           <!-- Top-right Controls: Font Size Switcher & Reset Button -->
@@ -556,13 +556,13 @@
           </div>
         </section>
 
-        <!-- Output Section 2: Confirmed Swap Result Notification + Calendar + Archive -->
+        <!-- Output Section 2: Confirmed Swap Result Notification + Google Calendar + Archive -->
         <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 h-full flex flex-col justify-between">
           <div>
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
               <span class="text-lg">📢</span>
-              <h2 class="text-base sm:text-lg font-bold text-slate-800">訊息二：調堂結果通知 &amp; 存檔</h2>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">訊息二：調堂結果通知 &amp; Google 日曆</h2>
             </div>
           </div>
 
@@ -587,17 +587,29 @@
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" onclick="downloadICS('lesson')"
-                class="w-full py-3 px-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
-                <span>📅 加入手機／校曆日曆 (.ics)</span>
-              </button>
+            <!-- Google Calendar Direct Buttons (Slot B New Lesson & Slot A Cancelled Lesson) -->
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200/80 space-y-2">
+              <div class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
+                <span>📆</span>
+                <span>一按跳轉 Google 日曆（自動填好時間與提醒）：</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="openGoogleCalendar('lesson', 'B')"
+                  class="w-full py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <span>✅ Google日曆：時段B（新上課）</span>
+                </button>
 
-              <button type="button" id="lessonOfficeCopyBtn" onclick="copyOfficeCompact('lesson')"
-                class="w-full py-3 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
-                <span id="lessonOfficeCopyBtnText">🗂️ 複製校務處存檔精簡版</span>
-              </button>
+                <button type="button" onclick="openGoogleCalendar('lesson', 'A')"
+                  class="w-full py-2.5 px-3 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <span>❌ Google日曆：時段A（不用上）</span>
+                </button>
+              </div>
             </div>
+
+            <button type="button" id="lessonOfficeCopyBtn" onclick="copyOfficeCompact('lesson')"
+              class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span id="lessonOfficeCopyBtnText">🗂️ 複製校務處存檔精簡版</span>
+            </button>
           </div>
         </section>
 
@@ -899,13 +911,13 @@
           </div>
         </section>
 
-        <!-- Duty Output 2: Confirmed Duty Swap Result Notification + Calendar + Archive -->
+        <!-- Duty Output 2: Confirmed Duty Swap Result Notification + Google Calendar + Archive -->
         <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 h-full flex flex-col justify-between">
           <div>
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
               <span class="text-lg">📢</span>
-              <h2 class="text-base sm:text-lg font-bold text-slate-800">訊息二：調當值結果通知 &amp; 存檔</h2>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">訊息二：調當值結果通知 &amp; Google 日曆</h2>
             </div>
           </div>
 
@@ -930,17 +942,29 @@
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" onclick="downloadICS('duty')"
-                class="w-full py-3 px-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
-                <span>📅 加入手機／校曆日曆 (.ics)</span>
-              </button>
+            <!-- Google Calendar Direct Buttons (Slot B New Duty & Slot A Cancelled Duty) -->
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+              <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                <span>📆</span>
+                <span>一按跳轉 Google 日曆（自動填好時間與提醒）：</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="openGoogleCalendar('duty', 'B')"
+                  class="w-full py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <span>✅ Google日曆：時段B（新當值）</span>
+                </button>
 
-              <button type="button" id="dutyOfficeCopyBtn" onclick="copyOfficeCompact('duty')"
-                class="w-full py-3 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
-                <span id="dutyOfficeCopyBtnText">🗂️ 複製校務處存檔精簡版</span>
-              </button>
+                <button type="button" onclick="openGoogleCalendar('duty', 'A')"
+                  class="w-full py-2.5 px-3 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <span>❌ Google日曆：時段A（不用當）</span>
+                </button>
+              </div>
             </div>
+
+            <button type="button" id="dutyOfficeCopyBtn" onclick="copyOfficeCompact('duty')"
+              class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span id="dutyOfficeCopyBtnText">🗂️ 複製校務處存檔精簡版</span>
+            </button>
           </div>
         </section>
 
@@ -1090,7 +1114,6 @@
         localStorage.setItem(STORAGE_KEY_FONT_SIZE, mode);
       } catch (e) {}
 
-      // Re-calculate textarea heights so text never clips when font grows
       ['lessonMessageOutput', 'lessonResultOutput', 'dutyMessageOutput', 'dutyResultOutput'].forEach(id => {
         const el = document.getElementById(id);
         if (el) autoSizeTextarea(el);
@@ -1239,7 +1262,7 @@
         header.classList.remove('bg-dutyAmber');
         header.classList.add('bg-brandBlue');
         headerIcon.textContent = '📚';
-        headerSubtitle.textContent = '支援手機 / 平板 / 電腦 · 內置 2026–2027 校曆 · 可自訂字體大小';
+        headerSubtitle.textContent = '支援手機 / 平板 / 電腦 · 內置 2026–2027 校曆 · 一按加入 Google 日曆';
         headerSubtitle.className = 'text-blue-100 text-xs sm:text-sm mt-1';
 
         btnLesson.className = 'py-2.5 px-3 rounded-lg text-sm sm:text-base font-bold transition flex items-center justify-center gap-1.5 bg-white text-brandBlue shadow-sm cursor-pointer';
@@ -1255,7 +1278,7 @@
         header.classList.remove('bg-brandBlue');
         header.classList.add('bg-dutyAmber');
         headerIcon.textContent = '🛡️';
-        headerSubtitle.textContent = '支援手機 / 平板 / 電腦 · 點選常用地點 · 可自訂字體大小';
+        headerSubtitle.textContent = '支援手機 / 平板 / 電腦 · 點選常用地點 · 一按加入 Google 日曆';
         headerSubtitle.className = 'text-amber-100 text-xs sm:text-sm mt-1';
 
         btnDuty.className = 'py-2.5 px-3 rounded-lg text-sm sm:text-base font-bold transition flex items-center justify-center gap-1.5 bg-white text-dutyAmber shadow-sm cursor-pointer';
@@ -1841,30 +1864,30 @@ ${resultNoteLine}
       renderMemoPreviews(false, 'duty');
     }
 
-    // 4. Generate & Download .ics Calendar Event for My New Lesson / New Duty (Slot B)
-    function downloadICS(mode) {
-      const dateB = document.getElementById(`${mode}DateB`).value;
-      if (!dateB) {
-        showToast('⚠️ 請先選擇「時段 B」的日期以加入日曆');
+    // 4. Direct Jump to Google Calendar (Supports Slot B: New Duty/Lesson & Slot A: Cancelled Duty/Lesson)
+    function openGoogleCalendar(mode, slot) {
+      const dateVal = document.getElementById(`${mode}Date${slot}`).value;
+      if (!dateVal) {
+        showToast(`⚠️ 請先選擇「時段 ${slot}」的日期以開啟 Google 日曆`);
         return;
       }
 
       const myName = document.getElementById(`${mode}MyName`).value.trim() || '我';
       const colleague = document.getElementById(`${mode}Colleague`).value.trim() || '對方老師';
-      const timeB = document.getElementById(`${mode}TimeB`).value.trim();
+      const timeVal = document.getElementById(`${mode}Time${slot}`).value.trim();
+      const noteCustom = document.getElementById(`${mode}Note`).value.trim();
 
       let startHHMM = '0900';
       let endHHMM = '0940';
-      const timeMatch = timeB.match(/(\d{3,4})\s*[-–]\s*(\d{3,4})/);
+      const timeMatch = timeVal.match(/(\d{3,4})\s*[-–]\s*(\d{3,4})/);
       if (timeMatch) {
         startHHMM = timeMatch[1].padStart(4, '0');
         endHHMM = timeMatch[2].padStart(4, '0');
       }
 
-      const ymd = dateB.replace(/-/g, '');
+      const ymd = dateVal.replace(/-/g, '');
       const dtStart = `${ymd}T${startHHMM}00`;
       const dtEnd = `${ymd}T${endHHMM}00`;
-      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
       let summary = '';
       let location = '';
@@ -1873,50 +1896,60 @@ ${resultNoteLine}
       if (mode === 'lesson') {
         const classA = document.getElementById('lessonClassA').value;
         const subjA = getResolvedField('lessonSubject', 'A', '課堂', false);
+        const periodA = document.getElementById('lessonPeriodA').value;
         const periodB = document.getElementById('lessonPeriodB').value;
-        summary = `[代堂/調堂] ${classA} ${subjA}（與 ${colleague} 對調）`;
-        location = `${classA} 課室`;
-        description = `調堂安排：${myName} ⇄ ${colleague}\n本節（${periodB} ${timeB}）改由 ${myName} 上 ${classA} ${subjA}。`;
+        const dateAInfo = parseDateInfo(document.getElementById('lessonDateA').value);
+        const dateBInfo = parseDateInfo(document.getElementById('lessonDateB').value);
+
+        if (slot === 'B') {
+          summary = `✅ [代堂/調堂] ${classA} ${subjA}（與 ${colleague} 對調）`;
+          location = `${classA} 課室`;
+          description = `【調堂新上課提醒】\n提出老師：${myName} ⇄ 對調老師：${colleague}\n`
+            + `• 本節（${dateBInfo.formattedDate} ${periodB} ${timeVal}）改由 ${myName} 上 ${classA} ${subjA}。\n`
+            + `• 原定時段 A（${dateAInfo.formattedDate} ${periodA}）已改由 ${colleague} 上課，${myName} 不用上課。`
+            + (noteCustom ? `\n📌 備註：${noteCustom}` : '');
+        } else {
+          summary = `❌ [不用上課/已調堂] 原 ${classA} ${subjA}（由 ${colleague} 代上）`;
+          location = `${classA} 課室（不用前往）`;
+          description = `【原定課堂已調走標註】\n提出老師：${myName} ⇄ 對調老師：${colleague}\n`
+            + `• 本節（${dateAInfo.formattedDate} ${periodA} ${timeVal}）已由 ${colleague} 代上，${myName} 不用上課。\n`
+            + `• 改於時段 B（${dateBInfo.formattedDate} ${periodB}）上 ${classA} ${subjA}。`
+            + (noteCustom ? `\n📌 備註：${noteCustom}` : '');
+        }
       } else {
-        const locB = document.getElementById('dutyLocationB').value.trim() || '當值地點';
+        const locA = document.getElementById('dutyLocationA').value.trim() || '原當值地點';
+        const locB = document.getElementById('dutyLocationB').value.trim() || '新當值地點';
+        const periodA = getResolvedField('dutyPeriod', 'A', '當值', false);
         const periodB = getResolvedField('dutyPeriod', 'B', '當值', false);
-        summary = `[調當值] ${periodB} - ${locB}（與 ${colleague} 對調）`;
-        location = locB;
-        description = `調當值安排：${myName} ⇄ ${colleague}\n本時段（${periodB} ${timeB}）改由 ${myName} 於【${locB}】當值。`;
+        const dateAInfo = parseDateInfo(document.getElementById('dutyDateA').value);
+        const dateBInfo = parseDateInfo(document.getElementById('dutyDateB').value);
+
+        if (slot === 'B') {
+          summary = `✅ [調當值] ${periodB} - ${locB}（與 ${colleague} 對調）`;
+          location = locB;
+          description = `【調當值新崗位提醒】\n提出老師：${myName} ⇄ 對調老師：${colleague}\n`
+            + `• 本時段（${dateBInfo.formattedDate} ${periodB} ${timeVal}）改由 ${myName} 於【${locB}】當值。\n`
+            + `• 原定時段 A（${dateAInfo.formattedDate} ${periodA} ${locA}）已改由 ${colleague} 當值，${myName} 不用當值。`
+            + (noteCustom ? `\n📌 備註：${noteCustom}` : '');
+        } else {
+          summary = `❌ [不用當值/已調走] 原 ${periodA} - ${locA}（由 ${colleague} 代當值）`;
+          location = `${locA}（不用前往）`;
+          description = `【原定當值已調走標註】\n提出老師：${myName} ⇄ 對調老師：${colleague}\n`
+            + `• 本時段（${dateAInfo.formattedDate} ${periodA} ${timeVal} ${locA}）已由 ${colleague} 代當值，${myName} 不用當值。\n`
+            + `• 改於時段 B（${dateBInfo.formattedDate} ${periodB}）於【${locB}】當值。`
+            + (noteCustom ? `\n📌 備註：${noteCustom}` : '');
+        }
       }
 
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//HK School Swap Tool//ZH',
-        'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT',
-        `UID:swap-${mode}-${ymd}-${startHHMM}-${Date.now()}@schoolswap`,
-        `DTSTAMP:${nowStamp}`,
-        `DTSTART;TZID=Asia/Hong_Kong:${dtStart}`,
-        `DTEND;TZID=Asia/Hong_Kong:${dtEnd}`,
-        `SUMMARY:${summary}`,
-        `LOCATION:${location}`,
-        `DESCRIPTION:${description}`,
-        'BEGIN:VALARM',
-        'TRIGGER:-PT5M',
-        'ACTION:DISPLAY',
-        `DESCRIPTION:提醒：5 分鐘後 ${summary}`,
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE`
+        + `&text=${encodeURIComponent(summary)}`
+        + `&dates=${dtStart}/${dtEnd}`
+        + `&ctz=Asia/Hong_Kong`
+        + `&location=${encodeURIComponent(location)}`
+        + `&details=${encodeURIComponent(description)}`;
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${mode === 'lesson' ? '調堂提醒' : '調當值提醒'}_${ymd}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('📅 已下載日曆檔（.ics），點擊即可加入手機／校曆');
+      window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+      showToast(`📆 正在開啟 Google 日曆（時段 ${slot}）...`);
     }
 
     // 5A. Copy Office Compact Archive Format

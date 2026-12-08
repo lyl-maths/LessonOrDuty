@@ -1307,7 +1307,7 @@
           hasDate: false,
           month: '',
           day: '',
-          formattedDate: '【月/日】',
+          formattedDate: '【日/月】',
           weekday: '【星期】',
           isWeekend: false
         };
@@ -1323,7 +1323,7 @@
         hasDate: true,
         month: String(month),
         day: String(day),
-        formattedDate: `${month}/${day}`,
+        formattedDate: `${day}/${month}`,
         weekday: weekday,
         isWeekend: dayOfWeek === 0 || dayOfWeek === 6
       };

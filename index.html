@@ -1558,15 +1558,17 @@
       const tBName = isBlank ? '______' : (B.rawT || '______');
       const tCName = isBlank ? '______' : (C.rawT || '______');
 
-      const rowHtml = (slotTitle, slotObj, beforeTeacher, afterTeacher) => {
+      const rowHtml = (slotTitle, slotObj, beforeTeacher, afterObj, afterTeacher) => {
         const dateLine = (!isBlank && slotObj.d)
           ? `${slotObj.info.mdText} (${slotObj.info.dayShort}) 星期${slotObj.info.wkShort}`
           : `____月____日 (Day___) 星期___`;
         const periodLine = (!isBlank && !slotObj.pLabel.includes('【'))
           ? formatPeriodTwoLine(slotObj.pLabel)
           : `_____節（_____ - _____）`;
-        const clsVal = (!isBlank && slotObj.cls) ? slotObj.cls : '&nbsp;';
-        const subjVal = (!isBlank && slotObj.subj) ? slotObj.subj : '&nbsp;';
+        const beforeCls = (!isBlank && slotObj.cls) ? slotObj.cls : '&nbsp;';
+        const beforeSubj = (!isBlank && slotObj.subj) ? slotObj.subj : '&nbsp;';
+        const afterCls = (!isBlank && afterObj.cls) ? afterObj.cls : beforeCls;
+        const afterSubj = (!isBlank && afterObj.subj) ? afterObj.subj : '&nbsp;';
         return `
           <tr>
             <td class="border border-slate-700 p-1.5 align-top text-[10.5px] leading-snug w-[38%]">
@@ -1575,22 +1577,22 @@
               <div>${periodLine}</div>
             </td>
             <td class="border border-slate-700 p-1.5 align-top text-[10.5px] leading-normal w-[27%]">
-              <div>班別：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${clsVal}</span></div>
-              <div>科目：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${subjVal}</span></div>
+              <div>班別：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${beforeCls}</span></div>
+              <div>科目：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${beforeSubj}</span></div>
               <div>科任：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${beforeTeacher}</span></div>
             </td>
             <td class="border border-slate-700 p-1 text-center align-middle font-bold text-xs w-[7%]">➔</td>
             <td class="border border-slate-700 p-1.5 align-top text-[10.5px] leading-normal bg-[#ecfdf5] w-[28%]">
-              <div>班別：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${clsVal}</span></div>
-              <div>科目：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${subjVal}</span></div>
+              <div>班別：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${afterCls}</span></div>
+              <div>科目：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${afterSubj}</span></div>
               <div>科任：<span class="inline-block border-b border-slate-700 min-w-[40px] text-center font-bold">${afterTeacher}</span></div>
             </td>
           </tr>`;
       };
 
       const rows = swapMode === 2
-        ? rowHtml('時段 A', A, tAName, tBName) + rowHtml('時段 B', B, tBName, tAName)
-        : rowHtml('時段 A', A, tAName, tBName) + rowHtml('時段 B', B, tBName, tCName) + rowHtml('時段 C', C, tCName, tAName);
+        ? rowHtml('時段 A', A, tAName, B, tBName) + rowHtml('時段 B', B, tBName, A, tAName)
+        : rowHtml('時段 A', A, tAName, B, tBName) + rowHtml('時段 B', B, tBName, C, tCName) + rowHtml('時段 C', C, tCName, A, tAName);
 
       const partnerLabel = swapMode === 3
         ? `對調教師：<span class="inline-block border-b border-slate-700 min-w-[85px] text-center font-bold">${isBlank ? '&nbsp;' : `${tBName} / ${tCName}`}</span>`
@@ -1672,9 +1674,9 @@
 唔好意思，想同大家進行以下三角循環調堂，麻煩睇睇可唔可以：
 
 🔁 三角循環內容：
-1️⃣ ${A.info.dm}（${A.info.wk || '【星期】'}）${A.pLabel} ${clsA} ${subjA}（原任：${tA} ➔ 改由 ${tB} 任教）
-2️⃣ ${B.info.dm}（${B.info.wk || '【星期】'}）${B.pLabel} ${clsB} ${subjB}（原任：${tB} ➔ 改由 ${tC} 任教）
-3️⃣ ${C.info.dm}（${C.info.wk || '【星期】'}）${C.pLabel} ${clsC} ${subjC}（原任：${tC} ➔ 改由 ${tA} 任教）
+1️⃣ ${A.info.dm}（${A.info.wk || '【星期】'}）${A.pLabel}：原定 ${clsA} ${subjA}（${tA}）➔ 改為 ${clsB} ${subjB}（${tB}）
+2️⃣ ${B.info.dm}（${B.info.wk || '【星期】'}）${B.pLabel}：原定 ${clsB} ${subjB}（${tB}）➔ 改為 ${clsC} ${subjC}（${tC}）
+3️⃣ ${C.info.dm}（${C.info.wk || '【星期】'}）${C.pLabel}：原定 ${clsC} ${subjC}（${tC}）➔ 改為 ${clsA} ${subjA}（${tA}）
 
 請問以上調動可以嗎？
 唔該晒你！🙏`;
@@ -1684,9 +1686,9 @@
 三方教師：${tA} ➔ ${tB} ➔ ${tC} ➔ ${tA}
 
 📅 最新上課時間表：
-👤 ${tA}：❌ ${A.info.dm} ${A.pLabel} [${clsA} ${subjA}] ｜ ✅ ${C.info.dm} ${C.pLabel} [${clsC} ${subjC}]
-👤 ${tB}：❌ ${B.info.dm} ${B.pLabel} [${clsB} ${subjB}] ｜ ✅ ${A.info.dm} ${A.pLabel} [${clsA} ${subjA}]
-👤 ${tC}：❌ ${C.info.dm} ${C.pLabel} [${clsC} ${subjC}] ｜ ✅ ${B.info.dm} ${B.pLabel} [${clsB} ${subjB}]
+👤 ${tA}：❌ ${A.info.dm} ${A.pLabel} [${clsA} ${subjA}] ｜ ✅ ${C.info.dm} ${C.pLabel} [${clsA} ${subjA}]
+👤 ${tB}：❌ ${B.info.dm} ${B.pLabel} [${clsB} ${subjB}] ｜ ✅ ${A.info.dm} ${A.pLabel} [${clsB} ${subjB}]
+👤 ${tC}：❌ ${C.info.dm} ${C.pLabel} [${clsC} ${subjC}] ｜ ✅ ${B.info.dm} ${B.pLabel} [${clsC} ${subjC}]
 
 已確認以上課堂調動並存檔。`;
       }
